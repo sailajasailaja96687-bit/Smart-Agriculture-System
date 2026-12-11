@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Agriculture Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>🌱 Smart Agriculture System</h1>
+        <p>Intelligent Farm Monitoring Dashboard</p>
+    </div>
+    <div class="live-status">● System Online</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Welcome to Your Smart Farm</h2>
+        <p>Monitor environmental conditions and analyze your farm.</p>
+    </section>
+
+    <section class="input-card">
+
+        <h2>🌾 Enter Farm Details</h2>
+
+        <form id="farmForm">
+
+            <div class="input-grid">
+
+                <div class="field">
+                    <label for="temperature">🌡️ Temperature (°C)</label>
+                    <input type="number" id="temperature"
+                           min="-10" max="60" step="any"
+                           placeholder="Enter temperature" required>
+                </div>
+
+                <div class="field">
+                    <label for="humidity">💧 Humidity (%)</label>
+                    <input type="number" id="humidity"
+                           min="0" max="100" step="any"
+                           placeholder="Enter humidity" required>
+                </div>
+
+                <div class="field">
+                    <label for="moisture">🌱 Soil Moisture (%)</label>
+                    <input type="number" id="moisture"
+                           min="0" max="100" step="any"
+                           placeholder="Enter soil moisture" required>
+                </div>
+
+            </div>
+
+            <button type="submit" id="analyzeBtn">
+                🔍 Analyze Farm
+            </button>
+
+            <p id="message" role="alert"></p>
+
+        </form>
+    </section>
+
+    <section id="results" class="results" hidden>
+
+        <h2>📊 Farm Analysis Results</h2>
+
+        <div class="dashboard-grid">
+
+            <div class="result-card">
+                <span>🌡️ Temperature</span>
+                <h3 id="tempValue">--</h3>
+                <p id="tempStatus">--</p>
+            </div>
+
+            <div class="result-card">
+                <span>💧 Humidity</span>
+                <h3 id="humidityValue">--</h3>
+                <p id="humidityStatus">--</p>
+            </div>
+
+            <div class="result-card">
+                <span>🌱 Soil Moisture</span>
+                <h3 id="moistureValue">--</h3>
+                <p id="moistureStatus">--</p>
+            </div>
+
+            <div class="result-card">
+                <span>🌿 Crop Health</span>
+                <h3 id="cropHealth">--</h3>
+                <p>Estimated condition</p>
+            </div>
+
+        </div>
+
+        <div class="analysis-card">
+            <h3>🚜 Overall Farm Condition</h3>
+            <p id="farmStatus"></p>
+        </div>
+
+        <div class="analysis-card">
+            <h3>💦 Irrigation Recommendation</h3>
+            <p id="irrigation"></p>
+        </div>
+
+        <div class="analysis-card">
+            <h3>⚠️ Alerts</h3>
+            <ul id="alerts"></ul>
+        </div>
+
+        <div class="analysis-card">
+            <h3>💡 Smart Recommendations</h3>
+            <ul id="recommendations"></ul>
+        </div>
+
+    </section>
+
+    <section class="history-card">
+
+        <div class="history-heading">
+            <h2>📋 Farm Analysis History</h2>
+            <button type="button" id="refreshHistory">
+                Refresh History
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Temperature</th>
+                        <th>Humidity</th>
+                        <th>Moisture</th>
+                        <th>Farm Status</th>
+                        <th>Crop Health</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyBody">
+                    <tr>
+                        <td colspan="7">Loading history...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Smart Agriculture System | Powered by Python, Flask and SQLite</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
