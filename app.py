@@ -265,3 +265,16 @@ if __name__ == "__main__":
 if __name__ == "__main__":
     initialize_database()
     app.run(...)
+
+# ---------------- START APPLICATION ----------------
+
+# Initialize database when Render/Gunicorn starts
+initialize_database()
+
+# Run application locally
+if __name__ == "__main__":
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=False
+    )
